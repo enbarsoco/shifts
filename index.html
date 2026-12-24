@@ -263,12 +263,13 @@ function dayTag(date){
 }
 
 // Fair pick of the 4th כרמל א: from the crew two shifts ahead, the one picked least so far (then longest ago), never someone on shift at that time.
+// לוסטיג is the manager: he is never the extra 4th, only in כרמל א when he is really one of the next shift's three.
 const EXTRA=(function(){
   const cnt={},last={},out=[];
   for(let i=0;i<all.length;i++){
     const a=all[i+1],b=all[i+2];
     if(!a||!b){out.push(null);continue;}
-    const cand=b.p.filter(n=>all[i].p.indexOf(n)<0&&a.p.indexOf(n)<0);
+    const cand=b.p.filter(n=>n!=="לוסטיג"&&all[i].p.indexOf(n)<0&&a.p.indexOf(n)<0);
     if(!cand.length){out.push(null);continue;}
     cand.sort((x,y)=>((cnt[x]||0)-(cnt[y]||0))||((x in last?last[x]:-1)-(y in last?last[y]:-1))||x.localeCompare(y,"he"));
     const pk=cand[0];cnt[pk]=(cnt[pk]||0)+1;last[pk]=i;out.push(pk);
